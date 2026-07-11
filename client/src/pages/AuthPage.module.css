@@ -1,0 +1,185 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Auth Page — CacheCourse
+   Single centered panel: corner-tick styling on graph-paper background.
+   Underline-only form fields. Mono spec-number eyebrow.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.root {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+  background-color: var(--paper);
+}
+
+/* The panel — uses .panel from global CSS for corner ticks on ::before/::after,
+   we replicate the bottom ticks inline here */
+.card {
+  position: relative;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  width: 100%;
+  max-width: 400px;
+  padding: 44px 40px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* All four corner ticks */
+.card::before,
+.card::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--ink);
+  border-style: solid;
+  z-index: 2;
+  pointer-events: none;
+}
+.card::before { top: -5px; left:  -5px; border-width: 2px 0 0 2px; }
+.card::after  { top: -5px; right: -5px; border-width: 2px 2px 0 0; }
+
+/* Bottom ticks via inner element */
+.cardBottomTicks::before,
+.cardBottomTicks::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--ink);
+  border-style: solid;
+  z-index: 2;
+  pointer-events: none;
+}
+.cardBottomTicks::before { bottom: -5px; left:  -5px; border-width: 0 0 2px 2px; }
+.cardBottomTicks::after  { bottom: -5px; right: -5px; border-width: 0 2px 2px 0; }
+
+/* Spec-number eyebrow — like a form ID on a technical document */
+.specEyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.specEyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 1px;
+  background: var(--ink-soft);
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.sub {
+  margin-top: 8px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+/* Form */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* Underline input — reusing global .input-underline */
+
+/* Submit button — full width, ink fill */
+.submitBtn {
+  width: 100%;
+  padding: 12px 0;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--ink);
+  cursor: pointer;
+  transition: background var(--dur-fast), border-color var(--dur-fast);
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.submitBtn:not(:disabled):hover {
+  background: var(--signal);
+  border-color: var(--signal);
+}
+
+.submitBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.submitBtn:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+/* Error row */
+.errorRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--flag-dim);
+  border: 1px solid var(--flag);
+  padding: 10px 14px;
+  color: var(--flag);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Switch link */
+.switchLine {
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.switchLine a {
+  color: var(--signal);
+  font-weight: 500;
+}
+
+.switchLine a:hover {
+  text-decoration: underline;
+}

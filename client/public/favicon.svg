@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <rect width="32" height="32" fill="#EAEDE6"/>
+  <!-- Corner ticks — drafting-table panel-frame motif -->
+  <path d="M0,0 L0,5" stroke="#1E2B22" stroke-width="1.5" fill="none"/>
+  <path d="M0,0 L5,0" stroke="#1E2B22" stroke-width="1.5" fill="none"/>
+  <path d="M32,0 L32,5" stroke="#1E2B22" stroke-width="1.5" fill="none"/>
+  <path d="M32,0 L27,0" stroke="#1E2B22" stroke-width="1.5" fill="none"/>
+  <path d="M0,32 L0,27" stroke="#1E2B22" stroke-width="1.5" fill="none"/>
+  <path d="M0,32 L5,32" stroke="#1E2B22" stroke-width="1.5" fill="none"/>
+  <path d="M32,32 L32,27" stroke="#1E2B22" stroke-width="1.5" fill="none"/>
+  <path d="M32,32 L27,32" stroke="#1E2B22" stroke-width="1.5" fill="none"/>
+  <!-- CC glyph in signal blue -->
+  <text x="16" y="22" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="500" fill="#2C5CE0" text-anchor="middle" letter-spacing="0.5">CC</text>
+</svg>

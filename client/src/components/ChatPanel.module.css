@@ -1,0 +1,339 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   ChatPanel — CacheCourse Ask PDF Chatbot Pane
+   Engineering log/notebook style chat interface.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.chatContainer {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  position: relative;
+}
+
+/* ── Chat Messages Scroll Area ───────────────────────────────────────────────── */
+.messagesArea {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Empty chatbot state - Drafting Table style container */
+.emptyStateContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 16px;
+}
+
+.emptyStateBox {
+  position: relative;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  padding: 20px;
+  max-width: 480px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Corner ticks on empty state box */
+.emptyStateTicks::before,
+.emptyStateTicks::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-color: var(--ink);
+  border-style: solid;
+  pointer-events: none;
+}
+.emptyStateTicks::before { top: -2.5px; left: -2.5px; border-width: 1px 0 0 1px; }
+.emptyStateTicks::after  { top: -2.5px; right: -2.5px; border-width: 1px 1px 0 0; }
+
+.emptyStateBox::before,
+.emptyStateBox::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-color: var(--ink);
+  border-style: solid;
+  pointer-events: none;
+}
+.emptyStateBox::before { bottom: -2.5px; left: -2.5px; border-width: 0 0 1px 1px; }
+.emptyStateBox::after  { bottom: -2.5px; right: -2.5px; border-width: 0 1px 1px 0; }
+
+.emptyStateHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 8px;
+}
+
+.emptyGlyph {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  color: var(--signal);
+  line-height: 1;
+  user-select: none;
+}
+
+.emptyHeading {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.emptyBody {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.examplesGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.exampleBtn {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--signal);
+  background: var(--paper);
+  border: 1px dashed var(--paper-line);
+  padding: 8px 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: all var(--dur-fast);
+  outline: none;
+}
+
+.exampleBtn:hover:not(:disabled) {
+  border-color: var(--signal);
+  background: var(--paper-line);
+}
+
+.exampleBtn:focus-visible {
+  outline: 2px solid var(--signal);
+}
+
+.citationArea {
+  margin-top: 8px;
+  border-top: 1px dashed var(--paper-line);
+  padding-top: 6px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.citationStamp {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Message block */
+.msgRow {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 85%;
+  align-self: flex-start;
+}
+
+.msgRowUser {
+  align-self: flex-end;
+}
+
+.roleArea {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Stamp label for roles: USER or CACHE */
+.roleStamp {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  padding: 1px 5px;
+  border: 1px solid currentColor;
+  text-transform: uppercase;
+}
+
+.roleStampUser {
+  color: var(--signal);
+  border-color: var(--signal);
+  background: var(--signal-dim);
+}
+
+.roleStampCache {
+  color: var(--hit);
+  border-color: var(--hit);
+  background: var(--hit-dim);
+}
+
+/* Chat bubble — rectangular panels with 1px border and ticks */
+.bubble {
+  position: relative;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  padding: 12px 16px;
+}
+
+/* Corner ticks on bubble */
+.bubble::before,
+.bubble::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-color: var(--ink);
+  border-style: solid;
+  pointer-events: none;
+}
+.bubble::before { top: -2.5px; left: -2.5px; border-width: 1px 0 0 1px; }
+.bubble::after  { top: -2.5px; right: -2.5px; border-width: 1px 1px 0 0; }
+
+.bubbleBottomTicks::before,
+.bubbleBottomTicks::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-color: var(--ink);
+  border-style: solid;
+  pointer-events: none;
+}
+.bubbleBottomTicks::before { bottom: -2.5px; left: -2.5px; border-width: 0 0 1px 1px; }
+.bubbleBottomTicks::after  { bottom: -2.5px; right: -2.5px; border-width: 0 1px 1px 0; }
+
+/* Font styles based on role */
+.textUser {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.textCache {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+/* Loading/typing state indicator */
+.typingIndicator {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  background: var(--ink-soft);
+  border-radius: 50%;
+  animation: typingBounce 1s infinite ease-in-out;
+}
+
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* ── Chat Input Footer ───────────────────────────────────────────────────────── */
+.footer {
+  border-top: 1px solid var(--ink);
+  padding: 16px 24px;
+  background: var(--paper);
+}
+
+.inputRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  position: relative;
+}
+
+/* Message input is an underline input */
+.msgInput {
+  flex: 1;
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid var(--ink);
+  padding: 8px 0;
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  color: var(--ink);
+  outline: none;
+  border-radius: 0;
+  transition: border-color var(--dur-fast);
+  resize: none;
+  height: 38px;
+  line-height: 1.5;
+}
+
+.msgInput::placeholder {
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.msgInput:focus {
+  border-bottom-color: var(--signal);
+}
+
+.sendBtn {
+  flex-shrink: 0;
+  height: 38px;
+  padding: 0 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background var(--dur-fast), color var(--dur-fast);
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sendBtn:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.sendBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.sendBtn:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}

@@ -1,0 +1,565 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Landing Page — CacheCourse
+   Drafting-table hero: SVG schematic diagram of the tree,
+   headline set directly into the diagram as a label.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* ── Root ────────────────────────────────────────────────────────────────────── */
+.root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--paper);
+}
+
+/* ── Nav ─────────────────────────────────────────────────────────────────────── */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  height: 56px;
+  border-bottom: 1px solid var(--ink);
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  flex-shrink: 0;
+}
+
+.navBrand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.navBrand:hover {
+  text-decoration: none;
+  color: var(--signal);
+}
+
+.navBrandGlyph {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--signal);
+  background: var(--signal-dim);
+  border: 1px solid var(--signal);
+  padding: 2px 6px;
+  letter-spacing: 0.04em;
+}
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ── Hero ────────────────────────────────────────────────────────────────────── */
+.hero {
+  width: 100%;
+  position: relative;
+  border-bottom: 1px solid var(--ink);
+  overflow: hidden;
+  min-height: 540px;
+  display: flex;
+  align-items: stretch;
+}
+
+/* The full-width SVG schematic container */
+.heroSchematic {
+  width: 100%;
+  position: relative;
+  padding: 56px 40px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Headline set directly into the diagram field */
+.heroDiagramLabel {
+  position: absolute;
+  top: 32px;
+  left: 40px;
+  z-index: 10;
+}
+
+.heroEyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-soft);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.heroHeadline {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 6vw, 62px);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  max-width: 520px;
+}
+
+.heroHeadlineAccent {
+  color: var(--signal);
+}
+
+.heroCopy {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--ink-soft);
+  max-width: 420px;
+  line-height: 1.7;
+  margin-top: 18px;
+}
+
+.heroCtas {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+/* SVG schematic tree — positioned right side */
+.heroSvgWrap {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 55%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 24px 32px 24px 0;
+  pointer-events: none;
+}
+
+.heroSvg {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+}
+
+/* ── Flow strip ──────────────────────────────────────────────────────────────── */
+.flowStrip {
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 0 40px;
+  background: var(--paper);
+  overflow-x: auto;
+}
+
+.flowInner {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+}
+
+.flowNode {
+  flex: 1;
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-right: 1px solid var(--paper-line);
+  min-width: 160px;
+  position: relative;
+}
+
+.flowNode:last-child {
+  border-right: none;
+}
+
+.flowNodeStage {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.flowNodeTitle {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.flowNodeDesc {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+/* Connector arrow between nodes */
+.flowArrow {
+  position: absolute;
+  right: -16px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--signal);
+  background: var(--paper);
+  padding: 2px 4px;
+  pointer-events: none;
+  user-select: none;
+  border: 1px solid var(--signal);
+}
+
+.flowNode:last-child .flowArrow {
+  display: none;
+}
+
+/* ── Problem/Solution section ────────────────────────────────────────────────── */
+.mechSection {
+  padding: 64px 40px;
+  border-bottom: 1px solid var(--paper-line);
+}
+
+.mechInner {
+  max-width: var(--max-content);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 60px;
+}
+
+.mechSectionEyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+  display: block;
+  grid-column: 1 / -1;
+}
+
+.mechHeading {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--ink);
+  grid-column: 1 / -1;
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
+}
+
+.mechBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mechBlockTag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border: 1px solid currentColor;
+  display: inline-block;
+  border-radius: 0;
+}
+
+.mechBlockTagDanger {
+  color: var(--flag);
+  border-color: var(--flag);
+}
+
+.mechBlockTagGood {
+  color: var(--hit);
+  border-color: var(--hit);
+}
+
+.mechBlockTitle {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.mechBlockBody {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+
+.mechBlockBody + .mechBlockBody {
+  margin-top: -4px;
+}
+
+/* ── Feature callouts ─────────────────────────────────────────────────────────── */
+.featuresSection {
+  padding: 64px 40px;
+  border-bottom: 1px solid var(--paper-line);
+}
+
+.featureGrid {
+  max-width: var(--max-content);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  border: 1px solid var(--ink);
+  background: var(--ink); /* grid-lines come from the gap */
+}
+
+.featureCard {
+  background: var(--paper);
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.featureGlyph {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  color: var(--signal);
+  line-height: 1;
+}
+
+.featureTitle {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.featureBody {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
+
+/* ── Bottom CTA ──────────────────────────────────────────────────────────────── */
+.ctaSection {
+  padding: 80px 40px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.ctaHeading {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.ctaSub {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--ink-soft);
+  max-width: 500px;
+  line-height: 1.7;
+}
+
+.ctaActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ── Footer ──────────────────────────────────────────────────────────────────── */
+.footer {
+  border-top: 1px solid var(--ink);
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footerBrand {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.footerBrand:hover {
+  color: var(--signal);
+  text-decoration: none;
+}
+
+.footerLinks {
+  display: flex;
+  gap: 24px;
+}
+
+.footerLink {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+
+.footerLink:hover {
+  color: var(--signal);
+  text-decoration: none;
+}
+
+.footerTagline {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .nav {
+    padding: 0 20px;
+  }
+
+  .heroSchematic {
+    padding: 40px 20px 32px;
+  }
+
+  .heroSvgWrap {
+    display: none;
+  }
+
+  .heroHeadline {
+    font-size: clamp(28px, 8vw, 42px);
+  }
+
+  .flowStrip {
+    padding: 0 20px;
+  }
+
+  .flowInner {
+    flex-direction: column;
+  }
+
+  .flowNode {
+    border-right: none;
+    border-bottom: 1px solid var(--paper-line);
+  }
+
+  .flowArrow {
+    display: none;
+  }
+
+  .mechSection {
+    padding: 48px 20px;
+  }
+
+  .mechInner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .featuresSection {
+    padding: 48px 20px;
+  }
+
+  .featureGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .ctaSection {
+    padding: 56px 20px;
+  }
+
+  .footer {
+    padding: 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+.mechInnerSingle {
+  max-width: var(--max-content);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+}
+
+.mechBodySingle {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--ink-soft);
+  max-width: 680px;
+  line-height: 1.7;
+}
+
+.technicalSection {
+  padding: 40px;
+  background-color: var(--paper);
+  border-top: 1px dashed var(--paper-line);
+}
+
+.technicalInner {
+  max-width: var(--max-content);
+  margin: 0 auto;
+}
+
+.technicalDetails {
+  border: 1px solid var(--ink);
+  padding: 16px;
+  background-color: var(--paper);
+}
+
+.technicalSummary {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+}
+
+.technicalContent {
+  margin-top: 16px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.technicalContent ul {
+  margin-top: 10px;
+  padding-left: 20px;
+  list-style-type: disc;
+}
+
+.technicalContent li {
+  margin-bottom: 6px;
+}

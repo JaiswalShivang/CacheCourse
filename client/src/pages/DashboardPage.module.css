@@ -1,0 +1,353 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Dashboard Page — CacheCourse
+   Card-catalog / library-drawer aesthetic for documents.
+   Horizontal "intake slot" upload zone.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--paper);
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────────── */
+.header {
+  height: 56px;
+  border-bottom: 1px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brandGlyph {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--signal);
+  background: var(--signal-dim);
+  border: 1px solid var(--signal);
+  padding: 2px 6px;
+  letter-spacing: 0.04em;
+}
+
+.brandName {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.processingBadge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--warming);
+  border: 1px solid var(--warming);
+  padding: 3px 10px;
+  text-transform: uppercase;
+  background: var(--warming-dim);
+}
+
+.userEmail {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+  letter-spacing: 0.04em;
+}
+
+/* ── Main layout ─────────────────────────────────────────────────────────────── */
+.main {
+  flex: 1;
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 48px 40px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+/* ── Upload section ──────────────────────────────────────────────────────────── */
+.uploadSection {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sectionEyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+
+.pageTitle {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.pageDesc {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--ink-soft);
+  line-height: 1.65;
+  max-width: 520px;
+  margin-top: 4px;
+}
+
+/* ── Documents section ────────────────────────────────────────────────────────── */
+.docsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.docsSectionHeader {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--paper-line);
+}
+
+.docsTitle {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.docCount {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-soft);
+  letter-spacing: 0.08em;
+}
+
+/* Loading */
+.loadingRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  padding: 24px 0;
+}
+
+/* Empty state */
+.emptyDocs {
+  border: 1px solid var(--paper-line);
+  border-style: dashed;
+  padding: 48px 32px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.emptyDocsGlyph {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  color: var(--paper-line);
+  line-height: 1;
+  user-select: none;
+}
+
+.emptyDocsText {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  max-width: 340px;
+}
+
+/* ── Document card-catalog tiles ─────────────────────────────────────────────── */
+/* Each document is an "index card" in a horizontal card-catalog drawer.
+   Cards stack vertically, each card has a tabbed top edge feel. */
+.docList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--ink);
+}
+
+.docItem {
+  /* No gap between cards — they connect like a card drawer */
+}
+
+.docCard {
+  width: 100%;
+  background: var(--paper);
+  border: none;
+  border-bottom: 1px solid var(--paper-line);
+  padding: 16px 24px;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  transition: background var(--dur-fast) var(--ease-std);
+  cursor: pointer;
+  position: relative;
+}
+
+.docCard:last-child {
+  border-bottom: none;
+}
+
+.docCard::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: transparent;
+  transition: background var(--dur-fast);
+}
+
+.docCard:hover {
+  background: var(--ink-dim);
+}
+
+.docCard:hover::before {
+  background: var(--signal);
+}
+
+.docCard:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: -2px;
+}
+
+/* "Tab" notch at top-left corner — card catalog feel */
+.docCardTab {
+  position: absolute;
+  top: 0;
+  left: 24px;
+  width: 48px;
+  height: 3px;
+  background: var(--paper-line);
+  transition: background var(--dur-fast);
+}
+
+.docCard:hover .docCardTab {
+  background: var(--signal);
+}
+
+.docCardHit .docCardTab,
+.docCard[data-status="complete"] .docCardTab {
+  background: var(--hit);
+}
+
+.docMain {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.docName {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.01em;
+}
+
+.docTime {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-soft);
+  letter-spacing: 0.06em;
+}
+
+.docStatusArea {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.errorNote {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--flag);
+  letter-spacing: 0.04em;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.docArrow {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--ink-soft);
+  flex-shrink: 0;
+  transition: color var(--dur-fast), transform var(--dur-fast);
+}
+
+.docCard:hover .docArrow {
+  color: var(--signal);
+  transform: translateX(3px);
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .header {
+    padding: 0 20px;
+  }
+
+  .main {
+    padding: 32px 20px 48px;
+  }
+
+  .userEmail {
+    display: none;
+  }
+
+  .docCard {
+    grid-template-columns: 1fr auto;
+    padding: 14px 16px;
+  }
+
+  .docArrow {
+    display: none;
+  }
+}

@@ -1,0 +1,173 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   UploadZone — CacheCourse
+   Horizontal "intake slot" bar: dashed ink inner rule, mono instruction line.
+   Not a big dashed square drop zone.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.zone {
+  position: relative;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  padding: 0;
+  transition: background var(--dur-fast);
+}
+
+/* Corner ticks */
+.zone::before,
+.zone::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--ink);
+  border-style: solid;
+  z-index: 2;
+  pointer-events: none;
+}
+.zone::before { top: -4px; left:  -4px; border-width: 2px 0 0 2px; }
+.zone::after  { top: -4px; right: -4px; border-width: 2px 2px 0 0; }
+
+/* Bottom ticks */
+.zoneBottomTicks::before,
+.zoneBottomTicks::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--ink);
+  border-style: solid;
+  z-index: 2;
+  pointer-events: none;
+}
+.zoneBottomTicks::before { bottom: -4px; left:  -4px; border-width: 0 0 2px 2px; }
+.zoneBottomTicks::after  { bottom: -4px; right: -4px; border-width: 0 2px 2px 0; }
+
+/* The intake slot inner content — horizontal bar */
+.slotInner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 28px;
+  /* Dashed inner rule — like the intake label stripe */
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--paper-line) 0px,
+    var(--paper-line) 6px,
+    transparent 6px,
+    transparent 14px
+  );
+  background-position: bottom 0 left 0;
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  transition: background-color var(--dur-fast);
+  cursor: pointer;
+  min-height: 72px;
+}
+
+.slotInner:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+/* Drag-over state */
+.zoneDragOver {
+  background: var(--signal-dim);
+}
+
+.zoneDragOver .slotInner {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--signal) 0px,
+    var(--signal) 6px,
+    transparent 6px,
+    transparent 14px
+  );
+}
+
+/* Slot label */
+.slotLabel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.slotInstruction {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.slotSub {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+/* Slot action button */
+.slotBtn {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background var(--dur-fast), color var(--dur-fast);
+  border-radius: 0;
+}
+
+.slotBtn:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.slotBtn:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+/* Progress bar */
+.progressBar {
+  height: 3px;
+  background: var(--paper-line);
+  position: relative;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--signal);
+  transition: width 0.3s var(--ease-std);
+}
+
+/* Upload status text */
+.statusRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 28px;
+  border-top: 1px solid var(--paper-line);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+
+.statusRowSuccess {
+  color: var(--hit);
+}
+
+.statusRowError {
+  color: var(--flag);
+}
+
+/* Hidden file input */
+.fileInput {
+  display: none;
+}

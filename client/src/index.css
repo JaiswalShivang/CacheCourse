@@ -1,0 +1,508 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   CacheCourse — Global Design System
+   "Drafting Table" aesthetic: engineer's schematic notebook for memory & recall
+   ───────────────────────────────────────────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap');
+
+/* ── Color tokens (exact hex per spec — do not substitute) ──────────────────── */
+:root {
+  /* Base surfaces */
+  --paper:      #EAEDE6;  /* Base background — cool sage-grey */
+  --paper-line: #C9D2C2;  /* Faint grid/rule lines */
+  --ink:        #1E2B22;  /* Primary text, borders, line art */
+  --ink-soft:   #4B5A4F;  /* Secondary text, captions */
+
+  /* Interactive & state accents */
+  --signal:  #2C5CE0;  /* Primary interactive — links, focus, trace */
+  --hit:     #1D7A52;  /* Cache-hit, success, completed */
+  --warming: #B98A00;  /* In-progress, ochre annotation ink */
+  --flag:    #B4432B;  /* Errors, destructive — sparingly */
+
+  /* Derived alphas */
+  --signal-dim:  rgba(44, 92, 224, 0.10);
+  --signal-mid:  rgba(44, 92, 224, 0.30);
+  --hit-dim:     rgba(29, 122, 82, 0.10);
+  --hit-mid:     rgba(29, 122, 82, 0.28);
+  --warming-dim: rgba(185, 138, 0, 0.10);
+  --warming-mid: rgba(185, 138, 0, 0.28);
+  --flag-dim:    rgba(180, 67, 43, 0.10);
+  --ink-dim:     rgba(30, 43, 34, 0.12);
+  --ink-mid:     rgba(30, 43, 34, 0.35);
+
+  /* Typography */
+  --font-display: 'IBM Plex Sans Condensed', system-ui, sans-serif;
+  --font-body:    'IBM Plex Serif', Georgia, serif;
+  --font-mono:    'IBM Plex Mono', 'Courier New', monospace;
+
+  /* Modular scale (base 16px × 1.25) */
+  --text-xs:   12px;   /* 12 */
+  --text-sm:   13px;   /* ~13 */
+  --text-base: 16px;   /* 16 */
+  --text-md:   20px;   /* 20 */
+  --text-lg:   25px;   /* 25 */
+  --text-xl:   31px;   /* 31 */
+  --text-2xl:  39px;   /* 39 */
+  --text-3xl:  49px;   /* 49 */
+
+  /* Layout */
+  --max-content: 900px;
+
+  /* Motion */
+  --dur-snap:  80ms;
+  --dur-fast:  150ms;
+  --dur-med:   250ms;
+  --dur-slow:  400ms;
+  --ease-out:  cubic-bezier(0.0, 0, 0.2, 1);
+  --ease-in:   cubic-bezier(0.4, 0, 1, 1);
+  --ease-std:  cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Reset ───────────────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: var(--text-base);
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  /* Graph-paper background: faint fixed 24px grid */
+  background-image:
+    linear-gradient(to right,  var(--paper-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--paper-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-attachment: fixed;
+  background-position: 0 0;
+  /* Tone down the grid to ~8% opacity via layered approach */
+  /* We render at full paper-line color but very thin lines give the illusion */
+}
+
+/* Disable decorative grid for reduced-motion / high-contrast */
+@media (prefers-reduced-motion: reduce) {
+  body {
+    background-image: none;
+  }
+}
+@media (prefers-contrast: more) {
+  body {
+    background-image: none;
+  }
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Typography defaults ─────────────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+p {
+  font-family: var(--font-body);
+  color: var(--ink);
+  line-height: 1.65;
+}
+
+a {
+  color: var(--signal);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+code, kbd, samp {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: var(--ink-dim);
+  padding: 0.1em 0.35em;
+  border: 1px solid var(--ink-mid);
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--paper-line);
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-soft);
+}
+
+/* ── Focus ring — signal color, 2px solid, on every interactive element ─────── */
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+/* ── Panel-frame container language ─────────────────────────────────────────────
+   Rectangular panels with 1px ink hairline border and L-shaped corner ticks.
+   No border-radius, no box-shadow. Use this class on all content containers.
+   ─────────────────────────────────────────────────────────────────────────────── */
+.panel-frame {
+  position: relative;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  border-radius: 0;
+}
+
+/* Corner tick marks — L-shaped crop marks at each corner */
+.panel-frame::before,
+.panel-frame::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--ink);
+  border-style: solid;
+  z-index: 1;
+}
+/* Top-left + top-right */
+.panel-frame::before {
+  top: -4px;
+  left: -4px;
+  border-width: 2px 0 0 2px;
+}
+.panel-frame::after {
+  top: -4px;
+  right: -4px;
+  border-width: 2px 2px 0 0;
+}
+
+/* Two more corners via a child pseudo approach — use .panel-frame-inner for the bottom ticks */
+.panel-frame-bottom::before,
+.panel-frame-bottom::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--ink);
+  border-style: solid;
+  z-index: 1;
+}
+.panel-frame-bottom::before {
+  bottom: -4px;
+  left: -4px;
+  border-width: 0 0 2px 2px;
+}
+.panel-frame-bottom::after {
+  bottom: -4px;
+  right: -4px;
+  border-width: 0 2px 2px 0;
+}
+
+/* Convenience: full corner ticks on all 4 corners */
+.panel {
+  position: relative;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  border-radius: 0;
+}
+.panel::before,
+.panel::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--ink);
+  border-style: solid;
+  z-index: 2;
+  pointer-events: none;
+}
+.panel::before { top: -4px;    left:  -4px;  border-width: 2px 0 0 2px; }
+.panel::after  { top: -4px;    right: -4px;  border-width: 2px 2px 0 0; }
+
+.panel .panel-bottom-ticks::before,
+.panel .panel-bottom-ticks::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--ink);
+  border-style: solid;
+  z-index: 2;
+  pointer-events: none;
+}
+.panel .panel-bottom-ticks::before { bottom: -4px; left:  -4px; border-width: 0 0 2px 2px; }
+.panel .panel-bottom-ticks::after  { bottom: -4px; right: -4px; border-width: 0 2px 2px 0; }
+
+/* ── Status stamps ───────────────────────────────────────────────────────────────
+   Small mono-type tag that looks stamped onto the diagram.
+   Usage: <span class="stamp stamp-cold">COLD</span>
+   ─────────────────────────────────────────────────────────────────────────────── */
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border: 1px solid currentColor;
+  border-radius: 0;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.stamp-cold {
+  color: var(--ink-soft);
+  border-color: var(--ink-soft);
+  background: transparent;
+}
+
+.stamp-warming {
+  color: var(--warming);
+  border-color: var(--warming);
+  background: var(--warming-dim);
+  font-style: italic;
+}
+
+.stamp-hit {
+  color: var(--hit);
+  border-color: var(--hit);
+  background: var(--hit-dim);
+}
+
+.stamp-failed {
+  color: var(--flag);
+  border-color: var(--flag);
+  background: var(--flag-dim);
+}
+
+.stamp-processing_structure {
+  color: var(--warming);
+  border-color: var(--warming);
+  background: var(--warming-dim);
+  font-style: italic;
+}
+
+.stamp-processing_summaries {
+  color: var(--signal);
+  border-color: var(--signal);
+  background: var(--signal-dim);
+  font-style: italic;
+}
+
+.stamp-complete {
+  color: var(--hit);
+  border-color: var(--hit);
+  background: var(--hit-dim);
+}
+
+/* ── Utility buttons ─────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  transition: background var(--dur-fast) var(--ease-std),
+              color var(--dur-fast) var(--ease-std),
+              box-shadow var(--dur-fast) var(--ease-std);
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: var(--signal);
+  border-color: var(--signal);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-soft);
+  border-color: var(--paper-line);
+}
+
+.btn-ghost:not(:disabled):hover {
+  background: var(--ink-dim);
+  color: var(--ink);
+  border-color: var(--ink-soft);
+}
+
+.btn-signal {
+  background: var(--signal);
+  color: #fff;
+  border-color: var(--signal);
+}
+
+.btn-signal:not(:disabled):hover {
+  background: #1e47c4;
+  border-color: #1e47c4;
+}
+
+.btn-danger {
+  background: var(--flag-dim);
+  color: var(--flag);
+  border-color: var(--flag);
+}
+
+/* ── Underline input (auth forms) ────────────────────────────────────────────── */
+.input-underline {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid var(--ink);
+  padding: 8px 0;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--ink);
+  outline: none;
+  border-radius: 0;
+  transition: border-color var(--dur-fast) var(--ease-std);
+}
+
+.input-underline::placeholder {
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.input-underline:focus {
+  border-bottom-color: var(--signal);
+}
+
+/* ── Animations ──────────────────────────────────────────────────────────────── */
+
+/* Fade up — staggered entry */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up {
+  animation: fade-up var(--dur-slow) var(--ease-std) both;
+}
+
+/* Spin — loading spinner */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Stamp snap — HIT tag appearing */
+@keyframes stamp-snap {
+  0%   { opacity: 0; transform: scale(1.3); }
+  60%  { opacity: 1; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.animate-stamp {
+  animation: stamp-snap var(--dur-med) var(--ease-out) both;
+}
+
+/* Trace line — the signature signal animation */
+@keyframes trace-draw {
+  from { stroke-dashoffset: 600; opacity: 0.8; }
+  to   { stroke-dashoffset: 0;   opacity: 0; }
+}
+
+/* Float — subtle for hero visual */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-stamp,
+  .animate-float,
+  .animate-spin {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ── Mono data label ─────────────────────────────────────────────────────────── */
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-soft);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ── Divider ─────────────────────────────────────────────────────────────────── */
+.hairline {
+  border: none;
+  border-top: 1px solid var(--paper-line);
+}
+
+/* ── Tier label (study view outline) ─────────────────────────────────────────── */
+.tier-tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  letter-spacing: 0.08em;
+  background: var(--ink-dim);
+  padding: 1px 4px;
+  border-radius: 0;
+  flex-shrink: 0;
+}
